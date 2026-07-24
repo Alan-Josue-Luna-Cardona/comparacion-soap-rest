@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://iungo.com/soap/descuento"
+           xmlns:tns="http://iungo.com/soap/descuento"
+           elementFormDefault="qualified">
+
+    <!-- Mensaje de entrada -->
+    <xs:element name="calcularDescuentoRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="precio" type="xs:double"/>
+                <xs:element name="porcentajeDescuento" type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Mensaje de salida -->
+    <xs:element name="calcularDescuentoResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="precioOriginal" type="xs:double"/>
+                <xs:element name="porcentajeDescuento" type="xs:double"/>
+                <xs:element name="montoDescuento" type="xs:double"/>
+                <xs:element name="precioFinal" type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

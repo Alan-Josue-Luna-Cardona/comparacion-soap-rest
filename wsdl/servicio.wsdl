@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    NOTA: Este archivo es una copia de referencia/documentacion.
+    El WSDL real NO se escribe a mano: Spring-WS lo genera dinamicamente
+    en tiempo de ejecucion a partir de soap/src/main/resources/xsd/descuento.xsd
+    (ver soap/src/main/java/com/iungo/soap/config/WebServiceConfig.java).
+
+    Una vez el servicio SOAP este corriendo, se puede obtener el WSDL real en:
+      http://localhost:8081/ws/descuento.wsdl
+-->
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                   xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                   xmlns:tns="http://iungo.com/soap/descuento"
+                   xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                   targetNamespace="http://iungo.com/soap/descuento">
+
+    <!-- TYPES: define, mediante un esquema XSD embebido, la estructura de los
+         mensajes de entrada y salida (los "tipos de datos" que viajan en el XML) -->
+    <wsdl:types>
+        <xsd:schema targetNamespace="http://iungo.com/soap/descuento">
+            <xsd:element name="calcularDescuentoRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="precio" type="xsd:double"/>
+                        <xsd:element name="porcentajeDescuento" type="xsd:double"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="calcularDescuentoResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="precioOriginal" type="xsd:double"/>
+                        <xsd:element name="porcentajeDescuento" type="xsd:double"/>
+                        <xsd:element name="montoDescuento" type="xsd:double"/>
+                        <xsd:element name="precioFinal" type="xsd:double"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:schema>
+    </wsdl:types>
+
+    <!-- MESSAGE: nombra y referencia cada mensaje (entrada/salida) usando los
+         elementos definidos arriba en <types> -->
+    <wsdl:message name="calcularDescuentoRequest">
+        <wsdl:part name="calcularDescuentoRequest" element="tns:calcularDescuentoRequest"/>
+    </wsdl:message>
+    <wsdl:message name="calcularDescuentoResponse">
+        <wsdl:part name="calcularDescuentoResponse" element="tns:calcularDescuentoResponse"/>
+    </wsdl:message>
+
+    <!-- PORTTYPE: define la(s) operacion(es) del servicio como un conjunto de
+         intercambios mensaje-entrada / mensaje-salida (es el "contrato" funcional,
+         independiente del protocolo de transporte) -->
+    <wsdl:portType name="DescuentoPort">
+        <wsdl:operation name="calcularDescuento">
+            <wsdl:input message="tns:calcularDescuentoRequest"/>
+            <wsdl:output message="tns:calcularDescuentoResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+
+    <!-- BINDING: indica COMO se transmiten esos mensajes: protocolo (SOAP sobre HTTP),
+         estilo (document/literal) y formato de codificacion -->
+    <wsdl:binding name="DescuentoPortSoap11" type="tns:DescuentoPort">
+        <soap:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="calcularDescuento">
+            <soap:operation soapAction=""/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+
+    <!-- SERVICE: agrupa uno o mas "ports" (binding + direccion fisica) y le da
+         nombre publico al servicio; aqui se indica DONDE esta desplegado -->
+    <wsdl:service name="DescuentoService">
+        <wsdl:port name="DescuentoPortSoap11" binding="tns:DescuentoPortSoap11">
+            <soap:address location="http://localhost:8081/ws"/>
+        </wsdl:port>
+    </wsdl:service>
+
+</wsdl:definitions>
